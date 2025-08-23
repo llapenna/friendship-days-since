@@ -35,7 +35,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <head>
         <HeadContent />
       </head>
-      <body className="bg-black text-white">
+      <body className="bg-slate-950 text-white">
         <div className="flex flex-col items-center justify-center h-screen">
           {children}
         </div>

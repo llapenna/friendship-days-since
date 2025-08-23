@@ -22,7 +22,7 @@ const DisplayWrapper = ({value, ongoing}: {value: number, ongoing: boolean}) => 
     <Display
         value={value.toString()}
         color={ongoing ? "oklch(44.4% 0.177 26.899)" : "oklch(44.8% 0.119 151.328)"}
-        height={250}
+        height={200}
         count={3}
         skew={true}
         paddingInner="0px"
