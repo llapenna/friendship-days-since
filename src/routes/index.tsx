@@ -34,10 +34,17 @@ const DisplayWrapper = ({value, ongoing}: {value: number, ongoing: boolean}) => 
   )
 }
 const Title = ({children}: {children: React.ReactNode}) => (
-  <h1 className="text-4xl font-bold text-center mb-10 text-slate-500">{children}</h1>
+  <h1 className="fixed text-4xl font-bold text-center top-12 text-slate-500">{children}</h1>
 )
 const Subtitle = ({children, position}: {children: React.ReactNode, position: "left" | "right"}) => (
-  <p className={`text-center mb-4 text-slate-500 absolute ${position === "left" ? "-left-6 -translate-x-full" : "-right-6 translate-x-full"} top-1/2 -translate-y-1/2`}>{children}</p>
+  <p className={`text-center mb-4 text-slate-500 absolute whitespace-nowrap
+    ${position === "left" 
+      ? "md:-left-6 md:-translate-x-full md:top-1/2 md:-translate-y-1/2 -top-6 -translate-y-full left-1/2 -translate-x-1/2" 
+      : "md:-right-6 md:translate-x-full md:top-1/2 md:-translate-y-1/2 -bottom-10 translate-y-full right-1/2 translate-x-1/2 md:bottom-auto"
+    }`}
+  >
+    {children}
+  </p>
 )
 function App() {
   const data = Route.useLoaderData()
@@ -48,13 +55,15 @@ function App() {
   const daysSince = dayjs().diff(dayjs(updatedAt), 'day')
 
   return (
-    <div>
+    <>
       <Title>{ongoing ? "Fight ongoing :(" : "Congratulations!"}</Title>
-      <div className='relative'>
-        <Subtitle position="left">You've been {ongoing ? "fighting" : "friends"} for</Subtitle>
-        <DisplayWrapper value={daysSince} ongoing={ongoing} />
-        <Subtitle position="right">days!</Subtitle>
+      <div>
+        <div className='relative w-full flex justify-center'>
+          <Subtitle position="left">You've been {ongoing ? "fighting" : "friends"} for</Subtitle>
+          <DisplayWrapper value={daysSince} ongoing={ongoing} />
+          <Subtitle position="right">days!</Subtitle>
+        </div>
       </div>
-    </div>
+    </>
   )
 }
