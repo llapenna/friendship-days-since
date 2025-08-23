@@ -34,10 +34,10 @@ const DisplayWrapper = ({value, ongoing}: {value: number, ongoing: boolean}) => 
   )
 }
 const Title = ({children}: {children: React.ReactNode}) => (
-  <h1 className="text-4xl font-bold text-center mb-6 text-slate-500">{children}</h1>
+  <h1 className="text-4xl font-bold text-center mb-10 text-slate-500">{children}</h1>
 )
 const Subtitle = ({children, position}: {children: React.ReactNode, position: "left" | "right"}) => (
-  <p className={`text-center mb-4 text-slate-500 absolute ${position === "left" ? "left-0 -translate-x-full" : "right-0 translate-x-full"} top-1/2 -translate-y-1/2`}>{children}</p>
+  <p className={`text-center mb-4 text-slate-500 absolute ${position === "left" ? "-left-6 -translate-x-full" : "-right-6 translate-x-full"} top-1/2 -translate-y-1/2`}>{children}</p>
 )
 function App() {
   const data = Route.useLoaderData()
