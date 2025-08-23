@@ -16,7 +16,6 @@ import { Route as DemoStartServerFuncsRouteImport } from './routes/demo.start.se
 import { Route as DemoStartApiRequestRouteImport } from './routes/demo.start.api-request'
 import { ServerRoute as ApiFightsServerRouteImport } from './routes/api/fights'
 import { ServerRoute as ApiDemoNamesServerRouteImport } from './routes/api.demo-names'
-import { ServerRoute as ApiFightsIdServerRouteImport } from './routes/api/fights.$id'
 
 const rootServerRouteImport = createServerRootRoute()
 
@@ -44,11 +43,6 @@ const ApiDemoNamesServerRoute = ApiDemoNamesServerRouteImport.update({
   id: '/api/demo-names',
   path: '/api/demo-names',
   getParentRoute: () => rootServerRouteImport,
-} as any)
-const ApiFightsIdServerRoute = ApiFightsIdServerRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => ApiFightsServerRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -82,31 +76,28 @@ export interface RootRouteChildren {
 }
 export interface FileServerRoutesByFullPath {
   '/api/demo-names': typeof ApiDemoNamesServerRoute
-  '/api/fights': typeof ApiFightsServerRouteWithChildren
-  '/api/fights/$id': typeof ApiFightsIdServerRoute
+  '/api/fights': typeof ApiFightsServerRoute
 }
 export interface FileServerRoutesByTo {
   '/api/demo-names': typeof ApiDemoNamesServerRoute
-  '/api/fights': typeof ApiFightsServerRouteWithChildren
-  '/api/fights/$id': typeof ApiFightsIdServerRoute
+  '/api/fights': typeof ApiFightsServerRoute
 }
 export interface FileServerRoutesById {
   __root__: typeof rootServerRouteImport
   '/api/demo-names': typeof ApiDemoNamesServerRoute
-  '/api/fights': typeof ApiFightsServerRouteWithChildren
-  '/api/fights/$id': typeof ApiFightsIdServerRoute
+  '/api/fights': typeof ApiFightsServerRoute
 }
 export interface FileServerRouteTypes {
   fileServerRoutesByFullPath: FileServerRoutesByFullPath
-  fullPaths: '/api/demo-names' | '/api/fights' | '/api/fights/$id'
+  fullPaths: '/api/demo-names' | '/api/fights'
   fileServerRoutesByTo: FileServerRoutesByTo
-  to: '/api/demo-names' | '/api/fights' | '/api/fights/$id'
-  id: '__root__' | '/api/demo-names' | '/api/fights' | '/api/fights/$id'
+  to: '/api/demo-names' | '/api/fights'
+  id: '__root__' | '/api/demo-names' | '/api/fights'
   fileServerRoutesById: FileServerRoutesById
 }
 export interface RootServerRouteChildren {
   ApiDemoNamesServerRoute: typeof ApiDemoNamesServerRoute
-  ApiFightsServerRoute: typeof ApiFightsServerRouteWithChildren
+  ApiFightsServerRoute: typeof ApiFightsServerRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -150,27 +141,8 @@ declare module '@tanstack/react-start/server' {
       preLoaderRoute: typeof ApiDemoNamesServerRouteImport
       parentRoute: typeof rootServerRouteImport
     }
-    '/api/fights/$id': {
-      id: '/api/fights/$id'
-      path: '/$id'
-      fullPath: '/api/fights/$id'
-      preLoaderRoute: typeof ApiFightsIdServerRouteImport
-      parentRoute: typeof ApiFightsServerRoute
-    }
   }
 }
-
-interface ApiFightsServerRouteChildren {
-  ApiFightsIdServerRoute: typeof ApiFightsIdServerRoute
-}
-
-const ApiFightsServerRouteChildren: ApiFightsServerRouteChildren = {
-  ApiFightsIdServerRoute: ApiFightsIdServerRoute,
-}
-
-const ApiFightsServerRouteWithChildren = ApiFightsServerRoute._addFileChildren(
-  ApiFightsServerRouteChildren,
-)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -182,7 +154,7 @@ export const routeTree = rootRouteImport
   ._addFileTypes<FileRouteTypes>()
 const rootServerRouteChildren: RootServerRouteChildren = {
   ApiDemoNamesServerRoute: ApiDemoNamesServerRoute,
-  ApiFightsServerRoute: ApiFightsServerRouteWithChildren,
+  ApiFightsServerRoute: ApiFightsServerRoute,
 }
 export const serverRouteTree = rootServerRouteImport
   ._addFileChildren(rootServerRouteChildren)

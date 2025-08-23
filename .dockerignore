@@ -1,0 +1,10 @@
+node_modules
+.nitro
+.output
+.tanstack
+.vscode
+node_modules
+
+prisma/dev.db
+src/prisma
+.env
