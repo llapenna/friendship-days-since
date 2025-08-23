@@ -39,7 +39,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <div className="flex flex-col items-center justify-center h-screen">
           {children}
         </div>
-        <TanstackDevtools
+        {import.meta.env.DEV && <TanstackDevtools
           config={{
             position: 'bottom-left',
           }}
@@ -49,7 +49,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
               render: <TanStackRouterDevtoolsPanel />,
             },
           ]}
-        />
+        />}
         <Scripts />
       </body>
     </html>
