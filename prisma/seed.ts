@@ -6,7 +6,7 @@ async function main() {
   await prisma.fight.create({
     data: {
       issue: 'Misunderstandings',
-      ongoing: true,
+      ongoing: false,
       createdAt: new Date('2025-08-20'),
       updatedAt: new Date('2025-08-20'),
     },

@@ -17,22 +17,20 @@ export const Route = createFileRoute('/')({
   loader: () => getLatestFight()
 })
 
-
-
 const DisplayWrapper = ({value, ongoing}: {value: number, ongoing: boolean}) => {
   return (
     <Display
-          value={value}
-          color={ongoing ? "oklch(44.4% 0.177 26.899)" : "oklch(44.8% 0.119 151.328)"}
-          height={250}
-          count={3}
-          skew={true}
-          paddingInner="0px"
-          paddingOuter="0px"
-          blankChar=""
-          leadingZeroes={true}
-          rhsOnlyFirstDigit={false}
-        />
+        value={value.toString()}
+        color={ongoing ? "oklch(44.4% 0.177 26.899)" : "oklch(44.8% 0.119 151.328)"}
+        height={250}
+        count={3}
+        skew={true}
+        paddingInner="0px"
+        paddingOuter="0px"
+        blankChar=""
+        leadingZeroes={true}
+        rhsOnlyFirstDigit={false}
+      />
   )
 }
 const Title = ({children}: {children: React.ReactNode}) => (
@@ -48,8 +46,6 @@ function App() {
 
   const {ongoing, updatedAt} = data
   const daysSince = dayjs().diff(dayjs(updatedAt), 'day')
-
-
 
   return (
     <div>
